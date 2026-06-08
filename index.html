@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella & Bona — Full Case Study</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B2A; --teal: #0D9488; --teal-l: #CCFBF1; --teal-d: #0F766E;
+    --white: #FFFFFF; --off-w: #F8FAFC; --gray: #64748B; --gray-l: #E2E8F0;
+    --navy-l: #1E293B; --amber: #D97706; --amber-l: #FEF3C7;
+    --red: #DC2626; --red-l: #FEE2E2; --green: #059669; --green-l: #D1FAE5;
+    --purple: #7C3AED; --purple-l: #EDE9FE;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'Courier New', monospace;
+  }
+  body { font-family: var(--font); background: #F1F5F9; color: var(--navy); line-height: 1.6; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); padding: 0 2rem; display: flex; align-items: center; gap: 0; height: 52px; box-shadow: 0 1px 8px rgba(0,0,0,.3); }
+  nav a { color: #94A3B8; text-decoration: none; font-size: 12px; padding: 0 14px; height: 52px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+  nav a:hover, nav a.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .nav-brand { color: var(--white); font-weight: 600; font-size: 14px; margin-right: 24px; border-bottom: none !important; }
+
+  /* LAYOUT */
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* COVER */
+  .cover { background: var(--navy); border-radius: 16px; padding: 3.5rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+  .cover::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--teal); }
+  .cover-tag { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--teal); text-transform: uppercase; margin-bottom: 1rem; }
+  .cover h1 { font-size: 2.8rem; font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 1rem; }
+  .cover-sub { font-size: 1rem; color: #94A3B8; margin-bottom: 2rem; }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cover-pill { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(13,148,136,.15); color: var(--teal); border: 1px solid rgba(13,148,136,.3); }
+
+  /* SECTION HEADERS */
+  .ch-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; padding-top: 0.5rem; }
+  .ch-badge { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+  .ch-badge.purple { background: var(--purple-l); color: var(--purple); }
+  .ch-badge.teal   { background: var(--teal-l); color: var(--teal-d); }
+  .ch-badge.amber  { background: var(--amber-l); color: var(--amber); }
+  .ch-badge.red    { background: var(--red-l); color: var(--red); }
+  .ch-badge.green  { background: var(--green-l); color: var(--green); }
+  .ch-badge.navy   { background: #E2E8F0; color: var(--navy); }
+  h2.ch-title { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1px solid var(--gray-l); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--teal); margin-bottom: 0.75rem; }
+  .card-grid { display: grid; gap: 12px; }
+  .card-grid.cols2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* METRICS */
+  .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric { background: var(--off-w); border-radius: 10px; padding: 1rem 1.25rem; }
+  .metric-label { font-size: 11px; color: var(--gray); margin-bottom: 4px; }
+  .metric-val { font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+  .metric-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+  /* CHANNEL BARS */
+  .channel-item { background: var(--off-w); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+  .channel-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .channel-why { font-size: 12px; color: var(--gray); margin-top: 3px; }
+  .channel-budget { font-size: 1.1rem; font-weight: 700; color: var(--navy); text-align: right; }
+  .channel-cpl { font-size: 11px; color: var(--gray); text-align: right; }
+  .bar-wrap { background: var(--gray-l); border-radius: 4px; height: 8px; margin-top: 8px; overflow: hidden; }
+  .bar { height: 8px; border-radius: 4px; }
+
+  /* FUNNEL */
+  .funnel-step { border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .funnel-label { font-size: 13px; font-weight: 600; color: var(--white); }
+  .funnel-sub { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 2px; }
+  .funnel-num { font-size: 1.8rem; font-weight: 700; color: var(--white); }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { background: var(--navy); color: var(--white); padding: 10px 12px; text-align: left; font-size: 12px; }
+  .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-l); color: var(--gray); }
+  .data-table tr:nth-child(even) td { background: var(--off-w); }
+  .data-table td:first-child { font-weight: 600; color: var(--navy); }
+  .data-table td.highlight { font-weight: 700; color: var(--navy); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
+  .badge-g { background: var(--green-l); color: var(--green); }
+  .badge-a { background: var(--amber-l); color: var(--amber); }
+  .badge-r { background: var(--red-l); color: var(--red); }
+  .badge-p { background: var(--purple-l); color: var(--purple); }
+
+  /* WORKFLOW */
+  .wf-item { border-radius: 12px; padding: 1.25rem; margin-bottom: 12px; }
+  .wf-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .wf-num { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+  .wf-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .wf-tools { font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+  .wf-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .wf-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .flow-pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 1px solid; }
+  .flow-arrow { font-size: 14px; color: var(--gray); }
+
+  /* PROMPT BOX */
+  .prompt-box { background: #0F172A; border-radius: 10px; padding: 1.25rem; border: 1px solid var(--teal); margin: 1rem 0; }
+  .prompt-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); margin-bottom: 8px; }
+  .prompt-text { font-family: var(--mono); font-size: 12px; color: #94A3B8; line-height: 1.7; white-space: pre-wrap; }
+
+  /* ALLOC BARS */
+  .alloc-item { display: grid; grid-template-columns: 160px 1fr 70px 70px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--gray-l); font-size: 13px; }
+  .alloc-item:last-child { border-bottom: none; }
+  .alloc-name { font-weight: 600; color: var(--navy); font-size: 12px; }
+
+  /* INSIGHT BOX */
+  .insight { border-radius: 10px; padding: 1.25rem; margin-bottom: 10px; }
+  .insight-team { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .insight-text { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* 90 DAY */
+  .phase-col { background: var(--white); border: 1px solid var(--gray-l); border-radius: 12px; padding: 1.25rem; }
+  .phase-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .phase-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+  .phase-item { font-size: 12px; color: var(--gray); padding: 6px 0; border-bottom: 1px solid var(--gray-l); display: flex; gap: 8px; align-items: flex-start; }
+  .phase-item:last-child { border-bottom: none; }
+  .phase-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+
+  /* FRICTION */
+  .friction-item { background: var(--off-w); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 8px; display: flex; gap: 12px; }
+  .friction-num { width: 26px; height: 26px; border-radius: 8px; background: var(--red-l); color: var(--red); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .friction-body { flex: 1; }
+  .friction-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .friction-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .fix-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--green-l); color: var(--green); margin-top: 6px; font-weight: 600; }
+
+  /* AB TESTS */
+  .ab-item { padding: 12px 0; border-bottom: 1px solid var(--gray-l); display: flex; gap: 12px; }
+  .ab-item:last-child { border-bottom: none; }
+  .ab-num { width: 26px; height: 26px; border-radius: 8px; background: var(--amber-l); color: var(--amber); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ab-body { flex: 1; }
+  .ab-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .ab-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .lift { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--teal-l); color: var(--teal-d); margin-left: 8px; font-weight: 600; }
+
+  /* SECTION DIVIDER */
+  .section { margin-bottom: 3rem; scroll-margin-top: 64px; }
+  .divider { border: none; border-top: 1px solid var(--gray-l); margin: 2.5rem 0; }
+
+  /* HYPOTHESIS BOX */
+  .hyp-box { border-left: 3px solid var(--teal); background: var(--off-w); border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; font-size: 13px; color: var(--gray); line-height: 1.6; margin: 1rem 0; }
+  .hyp-box strong { color: var(--navy); }
+
+  /* SYSTEMIC */
+  .systemic-box { border-left: 3px solid var(--red); background: var(--off-w); border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
+  .rec-box { border-left: 3px solid var(--green); background: var(--off-w); border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; font-size: 13px; color: var(--gray); line-height: 1.7; }
+  strong { color: var(--navy); }
+
+  @media (max-width: 640px) {
+    .card-grid.cols2, .card-grid.cols3 { grid-template-columns: 1fr; }
+    .alloc-item { grid-template-columns: 1fr 1fr; }
+    nav a { padding: 0 8px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">Bella & Bona Case</a>
+  <a href="#ch1">Challenge 1</a>
+  <a href="#ch2">Challenge 2</a>
+  <a href="#ch3">Challenge 3</a>
+  <a href="#ch4">Challenge 4</a>
+  <a href="#ch5">Challenge 5</a>
+</nav>
+
+<main>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Performance Marketing · B2B Lead Generation</div>
+  <h1>Bella & Bona<br>Case Study Response</h1>
+  <p class="cover-sub">Berlin & Munich · €30k/month budget · Full-funnel B2B acquisition system</p>
+  <div class="cover-pills">
+    <span class="cover-pill">Channel Strategy</span>
+    <span class="cover-pill">Automation & AI</span>
+    <span class="cover-pill">CRO & Landing Pages</span>
+    <span class="cover-pill">Performance Dashboard</span>
+    <span class="cover-pill">30-60-90 Day Plan</span>
+  </div>
+</div>
+
+<!-- CHALLENGE 1 -->
+<section class="section" id="ch1">
+  <div class="ch-header">
+    <span class="ch-badge purple">Challenge 1</span>
+    <h2 class="ch-title">Acquisition Engine — €30k/month</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Budget allocation & channel strategy</div>
+
+    <div class="channel-item">
+      <div>
+        <div class="channel-name">Google Search — Branded + Non-branded</div>
+        <div class="channel-why">Captures active demand. Highest SQL rate (46% on branded). Long-tail match types, aggressive negatives, branded separated.</div>
+        <div class="bar-wrap"><div class="bar" style="width:43%;background:#0D9488"></div></div>
+      </div>
+      <div><div class="channel-budget">€13,000</div><div class="channel-cpl">CPL target: €65</div></div>
+    </div>
+
+    <div class="channel-item">
+      <div>
+        <div class="channel-name">LinkedIn Ads — Sponsored Content + Lead Gen Forms</div>
+        <div class="channel-why">Builds demand with exact ICP targeting by job title (Office/Workplace Manager, Head of People) + company size 100–400 FTE + city.</div>
+        <div class="bar-wrap"><div class="bar" style="width:37%;background:#7C3AED"></div></div>
+      </div>
+      <div><div class="channel-budget">€11,000</div><div class="channel-cpl">CPL target: €175</div></div>
+    </div>
+
+    <div class="channel-item">
+      <div>
+        <div class="channel-name">Google PMax — Rebuilt with CRM audiences</div>
+        <div class="channel-why">Retargeting + lookalike only. Fed with CRM customer list as audience signal. Dedicated LP, not homepage.</div>
+        <div class="bar-wrap"><div class="bar" style="width:13%;background:#D97706"></div></div>
+      </div>
+      <div><div class="channel-budget">€4,000</div><div class="channel-cpl">CPL target: €90</div></div>
+    </div>
+
+    <div class="channel-item">
+      <div>
+        <div class="channel-name">XING Ads — Mittelstand pilot (new channel)</div>
+        <div class="channel-why">15M DACH professionals. Many Mittelstand Office Managers less reachable on LinkedIn. 60-day test, budget decision based on data.</div>
+        <div class="bar-wrap"><div class="bar" style="width:7%;background:#64748B"></div></div>
+      </div>
+      <div><div class="channel-budget">€2,000</div><div class="channel-cpl">CPL target: €200</div></div>
+    </div>
+
+    <div class="hyp-box">
+      <strong>Core hypothesis:</strong> Google Search captures existing demand (highest efficiency, lowest CPL). LinkedIn builds demand with precision ICP targeting — SQL rate of 45% on Sponsored Content justifies the higher CPL. XING is a deliberate small test for the Mittelstand segment not fully reachable on LinkedIn.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Funnel targets & unit economics</div>
+    <div class="funnel-step" style="background:#0D9488"><div><div class="funnel-label">Leads / month</div><div class="funnel-sub">€111 blended CPL</div></div><div class="funnel-num">270</div></div>
+    <div class="funnel-step" style="background:#0F766E;margin-left:32px"><div><div class="funnel-label">MQLs (22% rate)</div><div class="funnel-sub">Marketing qualified</div></div><div class="funnel-num">59</div></div>
+    <div class="funnel-step" style="background:#115E59;margin-left:64px"><div><div class="funnel-label">SQLs (45% rate)</div><div class="funnel-sub">Cost per SQL: €1,111</div></div><div class="funnel-num">27</div></div>
+    <div class="funnel-step" style="background:#134E4A;margin-left:96px"><div><div class="funnel-label">Demos booked (45%)</div><div class="funnel-sub">Cost per demo: €2,500</div></div><div class="funnel-num">12</div></div>
+    <div class="funnel-step" style="background:#0D1B2A;margin-left:128px;border:1px solid #0D9488"><div><div class="funnel-label">Contracts signed (28%)</div><div class="funnel-sub">CAC: ~€10,000</div></div><div class="funnel-num">3</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+      <div style="background:var(--teal-l);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal-d)"><strong>Payback period: ~9 months</strong> · LTV/CAC target: 3:1+</div>
+      <div style="background:var(--amber-l);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--amber)"><strong>Main lever:</strong> MQL→SQL 22% → 30% = +36% contracts with same budget</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHALLENGE 2 -->
+<section class="section" id="ch2">
+  <div class="ch-header">
+    <span class="ch-badge teal">Challenge 2</span>
+    <h2 class="ch-title">AI & Automation-First Growth System</h2>
+  </div>
+
+  <div class="wf-item" style="background:var(--teal-l)">
+    <div class="wf-header">
+      <div class="wf-num" style="background:#0D9488">01</div>
+      <div class="wf-title">Automated ICP list building & enrichment</div>
+    </div>
+    <div class="wf-tools" style="color:#0D9488">Clay · Apollo.io · LinkedIn Sales Navigator · Google Maps API · n8n · HubSpot</div>
+    <div class="wf-desc">Pull companies 100–400 FTE in Germany from LinkedIn Sales Navigator. Enrich with Apollo (contacts: Office Manager, Head of People). Cross-check with Google Maps API to confirm physical office. Scrape Kununu for canteen signals. Score in n8n 1–10: +3 FTE match, +2 no canteen, +2 office-first, +1 Berlin/Munich, +1 tech culture. Score ≥8 → HubSpot as High Priority + sync to LinkedIn Matched Audience + Google Customer Match.</div>
+    <div class="wf-flow">
+      <span class="flow-pill" style="background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5">Sales Navigator</span><span class="flow-arrow">→</span>
+      <span class="flow-pill" style="background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5">Clay enrichment</span><span class="flow-arrow">→</span>
+      <span class="flow-pill" style="background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5">Fit score (n8n)</span><span class="flow-arrow">→</span>
+      <span class="flow-pill" style="background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5">HubSpot + Ad audiences</span>
+    </div>
+  </div>
+
+  <div class="wf-item" style="background:var(--purple-l)">
+    <div class="wf-header">
+      <div class="wf-num" style="background:#7C3AED">02</div>
+      <div class="wf-title">AI-powered creative & copy generation</div>
+    </div>
+    <div class="wf-tools" style="color:#7C3AED">Claude API · n8n · Notion · Google Ads API · LinkedIn Ads API</div>
+    <div class="wf-desc">Weekly n8n job pulls top 3 and bottom 3 ad variants by CTR × SQL rate. Injects real performance data into a structured Claude prompt. Output: 5 headlines + 3 body copy variants as JSON. Pushed to Notion review queue (Approve/Reject toggle). Approved variants auto-published to Google Ads drafts and LinkedIn campaigns. Human review: &lt;15 min/week. The system compounds: every winning variant updates the next Claude prompt context.</div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">Concrete prompt structure</div>
+      <div class="prompt-text">You are a B2B copywriter for Bella & Bona, a food-tech company in Germany.
+ICP: Office Manager or Head of People, company 100–400 employees,
+Berlin or Munich, no canteen.
+
+Top performing headline: "{{top_headline}}"
+(CTR: {{ctr}}%, SQL rate: {{sql_rate}}%)
+Underperforming: "{{low_headline}}" (CTR: {{low_ctr}}%)
+
+Generate 5 LinkedIn ad headlines and 3 body copy variants.
+Focus: tax benefit (€7/day), zero operational effort, retention.
+Tone: direct, professional. Max 150 chars per headline.
+Output as JSON: [{headline, body, angle}]</div>
+    </div>
+  </div>
+
+  <div class="wf-item" style="background:var(--amber-l)">
+    <div class="wf-header">
+      <div class="wf-num" style="background:#D97706">03</div>
+      <div class="wf-title">Automated experimentation loop</div>
+    </div>
+    <div class="wf-tools" style="color:#D97706">Notion DB · n8n · Statistical significance (p&lt;0.05) · Google/LinkedIn APIs</div>
+    <div class="wf-desc">All A/B tests registered in Notion with: hypothesis, primary metric, channel, start date, minimum sample size, status. Weekly n8n job pulls impressions, clicks, conversions per variant. Runs two-proportion z-test (p&lt;0.05). If winner is clear and min sample met → auto-pauses loser via API, updates Notion to "Winner". If inconclusive after 4 weeks → Slack escalation. Winning variant data feeds back into the Claude prompt context for next generation cycle.</div>
+  </div>
+
+  <div class="wf-item" style="background:#E2E8F0">
+    <div class="wf-header">
+      <div class="wf-num" style="background:#0D1B2A">04</div>
+      <div class="wf-title">Lead → Sales handover automation</div>
+    </div>
+    <div class="wf-tools" style="color:#0D1B2A">HubSpot scoring · Clay enrichment · Slack · AE/SDR routing</div>
+    <div class="wf-desc">
+      <strong>Explicit scoring:</strong> job title match (+20), company size 100–400 (+15), Berlin/Munich (+10), decision-maker confirmed (+10).<br>
+      <strong>Behavioral scoring:</strong> visited pricing page (+15), opened 2+ emails (+10), clicked demo CTA (+20), return visit 48h (+10).<br>
+      Score ≥60 → MQL. Score ≥80 → auto-route to AE as SQL. Routing by city field (Berlin AE / Munich AE / expansion → SDR queue). Slack alert within 2 minutes of form submit with company name, FTE, fit score, pages visited, and direct HubSpot deal link.
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHALLENGE 3 -->
+<section class="section" id="ch3">
+  <div class="ch-header">
+    <span class="ch-badge amber">Challenge 3</span>
+    <h2 class="ch-title">Landing Page & Funnel Optimization</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top 5 friction points — audit of bellabona.com</div>
+
+    <div class="friction-item">
+      <div class="friction-num">1</div>
+      <div class="friction-body">
+        <div class="friction-title">Homepage masquerading as a landing page</div>
+        <div class="friction-desc">Paid traffic lands on bellabona.com — a full homepage with navigation links, app store badges, and multiple competing CTAs. Every nav link is an exit ramp for cold paid traffic.</div>
+        <span class="fix-tag">Fix: dedicated post-click LP, no nav, single CTA</span>
+      </div>
+    </div>
+
+    <div class="friction-item">
+      <div class="friction-num">2</div>
+      <div class="friction-body">
+        <div class="friction-title">Hero headline is a tagline, not a value proposition</div>
+        <div class="friction-desc">"Teamspirit stärken & Steuern sparen" doesn't answer "is this for me?" A cold Office Manager needs to immediately understand the product, their eligibility, and what happens when they click.</div>
+        <span class="fix-tag">Fix: outcome + qualifier + mechanism in the first headline</span>
+      </div>
+    </div>
+
+    <div class="friction-item">
+      <div class="friction-num">3</div>
+      <div class="friction-body">
+        <div class="friction-title">Primary CTA fires a JavaScript modal — fragile and mismatched</div>
+        <div class="friction-desc">"Gratis Team-Lunch buchen" triggers a HubSpot JS modal. Breaks with ad blockers or slow connections. The label implies a calendar booking, but likely leads to a form — a classic expectation mismatch that kills conversion.</div>
+        <span class="fix-tag">Fix: reliable form destination + honest CTA label</span>
+      </div>
+    </div>
+
+    <div class="friction-item">
+      <div class="friction-num">4</div>
+      <div class="friction-body">
+        <div class="friction-title">Social proof is vague — no logos, no specific numbers</div>
+        <div class="friction-desc">"200+ Firmen" and one testimonial without metrics. No recognizable company logos, no case study with hard numbers (e.g. "Holidu: 38% more office attendance"). B2B buyers need peer validation before committing.</div>
+        <span class="fix-tag">Fix: logo wall + one quantified mini case study</span>
+      </div>
+    </div>
+
+    <div class="friction-item">
+      <div class="friction-num">5</div>
+      <div class="friction-body">
+        <div class="friction-title">Lead capture form anchors visitor in hesitation</div>
+        <div class="friction-desc">The email capture section opens with "Noch nicht bereit, Office Lunch zu planen?" — literally asking if they're not ready. Psychologically self-defeating. Buried mid-page with no urgency or incentive.</div>
+        <span class="fix-tag">Fix: reframe as low-friction first step, move toward top of page</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Redesigned LP structure — cold LinkedIn Office Manager</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:var(--purple-l);border-radius:8px;padding:12px 14px">
+        <div style="font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Hero · above the fold</div>
+        <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">"The lunch benefit your Berlin team will actually use — tax-free, zero admin."</div>
+        <div style="font-size:11px;color:var(--gray)">Subhead: €7.50/day tax-exempt. Employees order via app. You get one invoice.</div>
+        <div style="margin-top:8px;display:inline-block;background:#534AB7;color:#fff;font-size:11px;padding:5px 14px;border-radius:6px">Book a free team lunch →</div>
+      </div>
+      <div style="background:var(--teal-l);border-radius:8px;padding:12px 14px">
+        <div style="font-size:10px;font-weight:700;color:var(--teal-d);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Trust bar · immediately below hero</div>
+        <div style="font-size:12px;color:var(--navy);font-weight:600;margin-bottom:4px">Trusted by 200+ companies</div>
+        <div style="font-size:11px;color:var(--gray)">[Logo row: recognisable Berlin/Munich tech companies]</div>
+        <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11px;text-align:center">
+          <div style="background:white;border-radius:6px;padding:6px 4px"><strong style="font-size:14px">30–40%</strong><br><span style="color:var(--gray)">more attendance</span></div>
+          <div style="background:white;border-radius:6px;padding:6px 4px"><strong style="font-size:14px">92%</strong><br><span style="color:var(--gray)">daily usage</span></div>
+          <div style="background:white;border-radius:6px;padding:6px 4px"><strong style="font-size:14px">€7.50</strong><br><span style="color:var(--gray)">tax-free/day</span></div>
+        </div>
+      </div>
+      <div style="background:var(--off-w);border-radius:8px;padding:12px 14px">
+        <div style="font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">How it works · 3 steps</div>
+        <div style="font-size:12px;color:var(--gray);line-height:1.7">
+          <strong>1 · Set a budget</strong> — ready in under a week<br>
+          <strong>2 · Team orders via app</strong> — 30+ dishes, all diets<br>
+          <strong>3 · One monthly invoice</strong> — pay only what's ordered
+        </div>
+      </div>
+      <div style="background:var(--amber-l);border-radius:8px;padding:12px 14px">
+        <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Lead form · low friction</div>
+        <div style="font-size:11px;color:var(--gray);margin-bottom:8px">Work email · Company name · Team size (qualifier dropdown)</div>
+        <div style="background:#D97706;color:white;font-size:11px;padding:6px 14px;border-radius:6px;display:inline-block">Book my free team lunch →</div>
+        <div style="font-size:10px;color:var(--gray);margin-top:6px">No credit card · Contact within 1 business day</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">First 5 A/B tests — in priority order</div>
+    <div class="ab-item">
+      <div class="ab-num">P1</div>
+      <div class="ab-body">
+        <div class="ab-title">Headline: outcome-led vs. tagline-led <span class="lift">+25–40% CVR expected</span></div>
+        <div class="ab-desc">Hypothesis: a headline naming the buyer's job ("The lunch benefit your Berlin team will actually use") outperforms a brand tagline. Highest priority — affects every session. Primary metric: form submission rate.</div>
+      </div>
+    </div>
+    <div class="ab-item">
+      <div class="ab-num">P2</div>
+      <div class="ab-body">
+        <div class="ab-title">CTA: "Book a free team lunch" vs. "Get our pricing" <span class="lift">+15–25% MQL rate</span></div>
+        <div class="ab-desc">Hypothesis: "pricing" attracts higher-intent buyers. "Free lunch" generates curiosity volume that doesn't qualify. Primary metric: MQL rate (not lead count). Will reveal whether the problem is volume or quality.</div>
+      </div>
+    </div>
+    <div class="ab-item">
+      <div class="ab-num">P3</div>
+      <div class="ab-body">
+        <div class="ab-title">Form length: 3 fields vs. 5 fields <span class="lift">+10–20% form completion</span></div>
+        <div class="ab-desc">Removing phone number and city increases completion rate. Team size dropdown provides qualification signal. Missing data recoverable via Clay enrichment post-submission.</div>
+      </div>
+    </div>
+    <div class="ab-item">
+      <div class="ab-num">P4</div>
+      <div class="ab-body">
+        <div class="ab-title">Trust bar: above vs. below the fold <span class="lift">+8–15% CVR</span></div>
+        <div class="ab-desc">Hypothesis: moving logo trust bar immediately under the hero headline reduces anxiety for cold LinkedIn traffic before they reach the CTA. Primary metric: scroll depth + form submission rate.</div>
+      </div>
+    </div>
+    <div class="ab-item">
+      <div class="ab-num">P5</div>
+      <div class="ab-body">
+        <div class="ab-title">Tax calculator widget vs. static €7.50 number <span class="lift">+10–18% CVR</span></div>
+        <div class="ab-desc">Hypothesis: interactive "how much does your company save?" (team size → monthly saving) increases engagement and acts as a self-qualification step. High-intent buyers compute their own ROI before submitting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHALLENGE 4 -->
+<section class="section" id="ch4">
+  <div class="ch-header">
+    <span class="ch-badge red">Challenge 4</span>
+    <h2 class="ch-title">Performance Dashboard & Reallocation</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dashboard design — full B2B funnel, single view (Looker Studio)</div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-label">Total spend</div><div class="metric-val">€30k</div><div class="metric-sub">vs plan</div></div>
+      <div class="metric"><div class="metric-label">MQLs this week</div><div class="metric-val">67</div><div class="metric-sub">↑12% WoW</div></div>
+      <div class="metric"><div class="metric-label">SQLs this week</div><div class="metric-val">18</div><div class="metric-sub">↓4% WoW — watch</div></div>
+      <div class="metric"><div class="metric-label">Contracts signed</div><div class="metric-val">5</div><div class="metric-sub">MRR: €5.5k</div></div>
+      <div class="metric"><div class="metric-label">Blended CPL</div><div class="metric-val">€112</div><div class="metric-sub">Target: €95</div></div>
+      <div class="metric"><div class="metric-label">CAC payback</div><div class="metric-val">8.2mo</div><div class="metric-sub">Target: ≤7mo</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:12px">
+      <div style="background:var(--off-w);border-radius:8px;padding:10px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;margin-bottom:6px">Daily</div>
+        <div style="color:var(--gray);line-height:1.9">Spend by channel<br>CPL by campaign<br>Form submission rate<br>Lead volume by source</div>
+      </div>
+      <div style="background:var(--off-w);border-radius:8px;padding:10px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;margin-bottom:6px">Weekly</div>
+        <div style="color:var(--gray);line-height:1.9">MQL → SQL rate<br>Cost per SQL by channel<br>Demo booked rate<br>Funnel drop WoW delta</div>
+      </div>
+      <div style="background:var(--off-w);border-radius:8px;padding:10px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;margin-bottom:6px">Monthly</div>
+        <div style="color:var(--gray);line-height:1.9">Contracts + MRR<br>CAC payback period<br>LTV/CAC ratio<br>Channel mix vs. plan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Channel analysis — last month's data</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th>Channel</th><th>Spend</th><th>Leads</th><th>SQLs</th><th>Contracts</th><th>Cost/contract</th><th>SQL rate</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Google Search – Branded</td><td>€3,000</td><td>120</td><td>55</td><td>9</td><td class="highlight">€333</td><td>46%</td><td><span class="badge badge-g">SCALE</span></td></tr>
+        <tr><td>LinkedIn – Sponsored Content</td><td>€6,000</td><td>40</td><td>18</td><td>3</td><td class="highlight">€2,000</td><td>45%</td><td><span class="badge badge-a">OPTIMISE</span></td></tr>
+        <tr><td>Google Search – Non-branded</td><td>€12,000</td><td>140</td><td>30</td><td>4</td><td class="highlight">€3,000</td><td>21%</td><td><span class="badge badge-a">RESTRUCTURE</span></td></tr>
+        <tr><td>LinkedIn – Lead Gen Forms</td><td>€4,000</td><td>70</td><td>12</td><td>1</td><td class="highlight">€4,000</td><td>17%</td><td><span class="badge badge-p">INVESTIGATE</span></td></tr>
+        <tr><td>Google PMax</td><td>€5,000</td><td>80</td><td>8</td><td>0</td><td class="highlight">—</td><td>10%</td><td><span class="badge badge-r">PAUSE</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Next month's €30k reallocation</div>
+    <div class="alloc-item" style="font-size:10px;color:var(--gray);font-weight:600;border-bottom:2px solid var(--gray-l)">
+      <span>Channel</span><span>Allocation</span><span style="text-align:right">New</span><span style="text-align:right">Old</span>
+    </div>
+    <div class="alloc-item"><span class="alloc-name">Google Search – Branded</span><div class="bar-wrap"><div class="bar" style="width:30%;background:#059669"></div></div><span style="text-align:right;font-weight:700">€6,000</span><span style="text-align:right;color:var(--gray)">€3,000</span></div>
+    <div class="alloc-item"><span class="alloc-name">Google Search – Non-branded</span><div class="bar-wrap"><div class="bar" style="width:33%;background:#378ADD"></div></div><span style="text-align:right;font-weight:700">€10,000</span><span style="text-align:right;color:var(--gray)">€12,000</span></div>
+    <div class="alloc-item"><span class="alloc-name">LinkedIn – Sponsored Content</span><div class="bar-wrap"><div class="bar" style="width:23%;background:#7C3AED"></div></div><span style="text-align:right;font-weight:700">€7,000</span><span style="text-align:right;color:var(--gray)">€6,000</span></div>
+    <div class="alloc-item"><span class="alloc-name">LinkedIn – Lead Gen Forms</span><div class="bar-wrap"><div class="bar" style="width:10%;background:#D97706"></div></div><span style="text-align:right;font-weight:700">€3,000</span><span style="text-align:right;color:var(--gray)">€4,000</span></div>
+    <div class="alloc-item"><span class="alloc-name">Google PMax – Rebuilt</span><div class="bar-wrap"><div class="bar" style="width:13%;background:#64748B"></div></div><span style="text-align:right;font-weight:700">€4,000</span><span style="text-align:right;color:var(--gray)">€5,000</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Systemic insight — beyond individual channels</div>
+    <div class="systemic-box">
+      <strong>The real problem is not channel efficiency — it's funnel qualification.</strong> The MQL→SQL rate varies from 46% (Branded) to 10% (PMax) — a 4x gap that no amount of media buying optimization can fix. The system is generating volume that Sales is spending time disqualifying. That cost is invisible in the marketing dashboard but very visible in the revenue numbers.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="insight" style="background:var(--teal-l)"><div class="insight-team" style="color:#0D9488">Marketing</div><div class="insight-text">Shift optimization metric from CPL to cost per SQL. Add team size qualifier to every lead form. CPL rewards volume; cost per SQL rewards quality.</div></div>
+      <div class="insight" style="background:var(--purple-l)"><div class="insight-team" style="color:#7C3AED">Sales</div><div class="insight-text">Build a shared disqualification log. Tag every lost SQL with a reason code. Feed back to marketing targeting. Without this, acquisition flies blind on quality.</div></div>
+      <div class="insight" style="background:var(--amber-l)"><div class="insight-team" style="color:#D97706">Product</div><div class="insight-text">Demo → Contract converts at 28%. 3 in 4 demos don't close. Run a win/loss analysis on 30 demos before assuming more top-of-funnel is the answer.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHALLENGE 5 -->
+<section class="section" id="ch5">
+  <div class="ch-header">
+    <span class="ch-badge green">Challenge 5</span>
+    <h2 class="ch-title">30-60-90 Day Plan</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+    <div class="phase-col">
+      <div class="phase-tag" style="color:var(--purple)">Days 1–30</div>
+      <div class="phase-title">Diagnose & Quick Wins</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Audit full funnel: HubSpot + Google Ads + LinkedIn data. Map actual drop-off rates.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Campaign structure review: match types, negatives, LP alignment. Flag quick wins.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Sit with Sales: understand disqualification reasons. Don't build scoring model without this.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Quick win: separate branded/non-branded → CPL -40% (BMW precedent).</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Quick win: dedicated LinkedIn LP → LP conversion 2.1% → 3.5%+.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--purple)"></div>Quick win: pause PMax, reallocate €3k to Branded Search.</div>
+    </div>
+    <div class="phase-col">
+      <div class="phase-tag" style="color:var(--teal)">Days 31–60</div>
+      <div class="phase-title">Build the System</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--teal)"></div>Deploy ICP list pipeline: Clay + Apollo + n8n + HubSpot. 500+ scored accounts target.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--teal)"></div>Build lead scoring model + Slack handover workflow. City-based AE routing live.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--teal)"></div>Launch Notion experiment tracker + auto-significance check (n8n weekly job).</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--teal)"></div>Validate: headline test, LGF quality test, XING 60-day pilot.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--teal)"></div>Looker Studio dashboard live — replaces Google Ads screenshot in weekly review.</div>
+    </div>
+    <div class="phase-col">
+      <div class="phase-tag" style="color:var(--amber)">Days 61–90</div>
+      <div class="phase-title">Scale & Compound</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--amber)"></div>Scale Branded Search to €6k — €333/contract benchmark justifies it.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--amber)"></div>Scale LinkedIn Sponsored if LP test confirms CVR lift and new creatives validate.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--amber)"></div>Activate outbound sequence on scored accounts — near-zero marginal cost channel.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--amber)"></div>AI creative loop running bi-weekly. Compounds: winners feed next Claude prompts.</div>
+      <div class="phase-item"><div class="phase-dot" style="background:var(--amber)"></div>Own next: attribution model connecting ad spend to MRR at account level. Expansion city pipeline for Hamburg/Frankfurt.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--navy);border-radius:12px;padding:2rem;margin-top:1.5rem;text-align:center">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-bottom:12px">What I bring</div>
+    <div style="font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:1.5rem">I build systems that compound,<br>not campaigns that expire.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:640px;margin:0 auto">
+      <div style="background:#0F172A;border-radius:10px;padding:14px;border:1px solid rgba(13,148,136,.3)">
+        <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px">BMW: CPL -40%</div>
+        <div style="font-size:12px;color:#94A3B8">Match types + long-tail terms + LP focus</div>
+      </div>
+      <div style="background:#0F172A;border-radius:10px;padding:14px;border:1px solid rgba(13,148,136,.3)">
+        <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px">Tembici: +10pp funnel</div>
+        <div style="font-size:12px;color:#94A3B8">Removed friction step — same CRO logic</div>
+      </div>
+      <div style="background:#0F172A;border-radius:10px;padding:14px;border:1px solid rgba(13,148,136,.3)">
+        <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px">Lead scoring built</div>
+        <div style="font-size:12px;color:#94A3B8">Serasa enrichment → HubSpot routing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+</script>
+</body>
+</html>
